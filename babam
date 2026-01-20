@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BİRİCİK BABACIMA ÖZEL 📱</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00d9ff;
+            --neon-green: #39ff14;
+            --neon-red: #ff3131;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0a0a0c;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* RGB Animasyonlu Arka Plan */
+        .background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #16213e 0%, #000 100%);
+            z-index: -1;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 2.5rem;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 5s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .main-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            padding: 60px;
+            border-radius: 40px;
+            text-align: center;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 50px rgba(0, 217, 255, 0.2);
+            width: 85%;
+            max-width: 650px;
+            z-index: 10;
+        }
+
+        /* Artist RGB Kenarlık */
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-green), var(--neon-blue));
+            background-size: 400%;
+            z-index: -1;
+            border-radius: 42px;
+            animation: move-bg 8s linear infinite;
+            filter: blur(10px);
+        }
+
+        @keyframes move-bg {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            background: linear-gradient(to right, #fff, var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #mesajKutusu {
+            font-size: 1.4rem;
+            height: 90px;
+            margin-bottom: 40px;
+            color: #d1d1d1;
+            font-weight: 300;
+        }
+
+        /* Buton Alanı */
+        .btn-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px; /* İlk başta yan yanalar */
+            min-height: 150px;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #btnEvet {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-green);
+            z-index: 100;
+        }
+
+        #btnHayir {
+            background: var(--neon-red);
+            color: white;
+            box-shadow: 0 0 30px var(--neon-red);
+            z-index: 90;
+            position: relative; /* Başlangıçta normal akışta */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background"></div>
+
+    <div class="main-container">
+        <h1>BABACIM ❤️</h1>
+        <div id="mesajKutusu">Biliyorsun telefonum yok, şu Xiaomi Redmi Note 14'ü alalım mı artık? 📱</div>
+        <div class="btn-wrapper" id="wrapper">
+            <button id="btnEvet" onclick="basarili()">EVET</button>
+            <button id="btnHayir" onmouseover="artistKacis()" onclick="artistKacis()">HAYIR</button>
+        </div>
+    </div>
+
+    <script>
+        let sayac = 0;
+        const btnHayir = document.getElementById('btnHayir');
+        const btnEvet = document.getElementById('btnEvet');
+        const mesajKutusu = document.getElementById('mesajKutusu');
+        const wrapper = document.getElementById('wrapper');
+
+        const artistikMesajlar = [
+            "Babacım, senin gibi bir kralın evladı internetsiz mi kalsın? ✨",
+            "Şu telefonun karizmasına bak, tam senin aslanına göre! 😎",
+            "Babacım, dumanla haberleşmekten ciğerim soldu valla... 💨",
+            "Sen istersen dünyaları alırsın, bir telefon nedir ki babacım? 💎",
+            "Söz veriyorum, bu telefonla seni her gün HD arayacağım! 📞",
+            "Babacım, bu fiyata kaçmaz, Trendyol'da büyük indirim var! 🛒",
+            "Hadi be aslan babam, bir 'Evet' desen dünya bayram olur! 🌍",
+            "Bak herkesin elinde yeni model, babacım geri kalmayalım... 🏛️",
+            "Sen dünyanın en yakışıklı, en eli açık babasısın! 👑",
+            "Babacım, parmakların yoruldu, gel şu yeşile basalım artık! 😂",
+            "Senin kalbin pırlantadır, biricik evladını kırmazsın... ❤️",
+            "Babacım, bu telefonla ders notlarımı daha iyi çekerim! 📚",
+            "Diyarbakır'ın gururu babacım, hadi bir güzellik yap! 🍖",
+            "Bak buton bile senden kaçıyor, 'Al bu telefonu' diyor! 📱",
+            "Babacım, sabrın sonu selamet, haydi alalım şu canavarı! 🏁",
+            "Valla ağlarım, gözyaşlarımda boğulursun biricik babacım! 🥺",
+            "Sen kralların kralısın, senin şanına bu yakışır! 🦁",
+            "Hadi be babacım, kurban olim bir kere bas şu 'Evet'e! 🙏",
+            "Son şansın babacım, hadi artistliğini konuştur! 🔥",
+            "KADERİNDEN KAÇAMAZSIN BABACIM! ALIYORUZ! 🛑📱"
+        ];
+
+        function artistKacis() {
+            sayac++;
+            
+            // İlk harekette Hayır butonunu 'fixed' yapıp Evet'in yanına/arkasına çekiyoruz
+            if (sayac === 1) {
+                btnHayir.style.position = 'fixed';
+            }
+
+            // Evet butonunun koordinatlarını al
+            const evetRect = btnEvet.getBoundingClientRect();
+            
+            // Hayır butonunu Evet'in çok yakınında rastgele bir yere fırlat (Sinsice kaçış)
+            const randomX = evetRect.left + (Math.random() - 0.5) * 300;
+            const randomY = evetRect.top + (Math.random() - 0.5) * 200;
+
+            btnHayir.style.left = randomX + 'px';
+            btnHayir.style.top = randomY + 'px';
+            btnHayir.style.transform = `scale(${1 - (sayac * 0.02)})`; // Giderek küçülsün
+
+            // Yazıları değiştir
+            if (sayac <= 20) {
+                mesajKutusu.innerText = artistikMesajlar[sayac - 1];
+            }
+
+            // Evet butonunu devleştir
+            let scaleValue = 1 + (sayac * 0.3);
+            btnEvet.style.transform = `scale(${scaleValue})`;
+
+            // 20. denemede Hayır'ı tamamen yok et, ekranı Evet yap
+            if (sayac >= 20) {
+                btnHayir.style.display = 'none';
+                mesajKutusu.innerText = "KAÇIŞ BİTTİ BABACIM! O TELEFON ALINACAK! 😎";
+                btnEvet.style.position = 'fixed';
+                btnEvet.style.top = '0';
+                btnEvet.style.left = '0';
+                btnEvet.style.width = '100vw';
+                btnEvet.style.height = '100vh';
+                btnEvet.style.fontSize = '8rem';
+                btnEvet.style.borderRadius = '0';
+                btnEvet.style.zIndex = '9999';
+                btnEvet.innerText = "EVET! 📱";
+            }
+        }
+
+        function basarili() {
+            confetti({
+                particleCount: 500,
+                spread: 160,
+                origin: { y: 0.6 },
+                colors: ['#00d9ff', '#39ff14', '#ffffff']
+            });
+            
+            setTimeout(() => {
+                window.location.href = "https://www.trendyol.com/xiaomi/redmi-note-14-8-256-siyah-xiaomi-turkiye-garantili-p-891692672?boutiqueId=681310&merchantId=968";
+            }, 2000);
+        }
+
+        // Havalı Emojiler
+        function createEmoji() {
+            const emojis = ['📱', '💎', '🔥', '✨', '👑', '💸', '🚀'];
+            const e = document.createElement('div');
+            e.className = 'emoji';
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * 100 + 'vw';
+            e.style.top = '110vh';
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 5000);
+        }
+        setInterval(createEmoji, 400);
+    </script>
+</body>
+</html>
